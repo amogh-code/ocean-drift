@@ -53,7 +53,8 @@ export class Globe {
   }
   tex(f) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, f], [gl.TEXTURE_MAG_FILTER, f], [gl.TEXTURE_WRAP_S, f === gl.LINEAR ? gl.REPEAT : gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; }
   resize() { const d = this.dpr = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight; this.w = w; this.h = h; this.canvas.width = w * d; this.canvas.height = h * d; }
-  get lens() { return Math.min(this.w * (this.w < 700 ? .47 : .3), this.h * (this.w < 700 ? .36 : .425)); }          // the round window the globe is seen through
+  get tall() { return this.w <= 640 || this.w <= 760 && this.h > 520 || this.w <= 900 && this.h >= this.w; }   // stacked, as on a phone
+  get lens() { return Math.min(this.w * (this.tall ? .47 : this.w < 780 ? .2 : this.w < 1000 ? .275 : .287), this.h * (this.tall ? this.w > 600 ? .285 : .36 : this.h < 521 ? .4 : .425)); }          // the round window the globe is seen through
   get radius() { return this.lens * this.zoom; }
   get mid() { return [this.w / 2 + this.shift[0], this.h / 2 + this.shift[1]]; }
 

@@ -81,7 +81,11 @@ body:not([data-mode=home]) #hang{translate:0 -260px}#hang{transition:translate .
 #inked{margin:12px 0 20px}#made{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}#made svg{width:100%;max-width:160px}#made .w{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}#made .f{fill:var(--sumi)}#made figcaption{font-weight:700;font-size:15px}
 now-you-know{margin-top:20px;font-size:20px}
 
-@media (max-width:760px),(max-height:520px){
+@media (min-width:901px) and (max-width:1360px) and (min-height:521px),(min-width:761px) and (max-width:900px) and (min-height:521px) and (orientation:landscape){
+  #fate{max-width:min(23vw,300px)}#fate .dots{grid-template-columns:repeat(25,7px);gap:2px}#fate .dots i{width:7px;height:7px}#fate ul{flex-direction:column}#acts{max-width:23vw}
+  body:not([data-mode=home]) #games span{font-size:0}
+}
+@media (max-width:760px),(max-width:900px) and (orientation:portrait),(max-height:520px){
   #say{width:auto;right:18px;top:14px}h1{font-size:clamp(44px,14vw,64px)}[data-mode=voyage] h1,[data-mode=game] h1,[data-mode=race] h1,[data-mode=litter] h1{font-size:clamp(32px,9.4vw,44px)}
   [data-mode=home] h1{max-width:4.6em}#months{grid-template-columns:repeat(12,1fr);max-width:none}#fate{max-width:none}#small{font-size:16px;margin-top:.4em;max-width:17em}#acts{margin-top:12px}
   #hang{right:16px;gap:16px}.hung i{height:52px}.hung[data-kind=duck] i{height:22px}.hung svg{width:36px;height:76px}.hung[data-kind=duck] svg{width:44px;height:42px}
@@ -93,5 +97,14 @@ now-you-know{margin-top:20px;font-size:20px}
   #fate{margin-top:10px}#fate .dots{grid-template-columns:repeat(50,5px);gap:1px}#fate .dots i{width:5px;height:5px}#fate p,#fate ul{font-size:14px}
   #made{gap:10px}
 }
-@media (max-height:520px) and (min-width:761px){#say{width:36vw}#time{left:260px;right:150px;bottom:8px}#games{bottom:58px}}
+@media (min-width:640px) and (min-height:521px) and (max-width:900px){#games{justify-content:center}}
+@media (max-height:520px) and (min-width:641px){
+  #say{width:32vw;right:auto}#time{left:260px;right:150px;bottom:8px}#fate .dots{grid-template-columns:repeat(38,5px)}
+  #acts{flex-wrap:nowrap;gap:8px}#acts button{padding:8px 11px;font-size:14px;min-height:44px;white-space:nowrap}
+  #games{left:auto;right:12px;bottom:auto;top:158px;display:grid;grid-template-columns:repeat(4,44px);gap:8px;padding:0;overflow:visible}#games button{width:44px}#games canvas{width:44px;height:44px}#games span{font-size:0}
+}
+@media (max-height:520px) and (min-width:641px) and (max-width:780px){
+  #say h1{font-size:40px}[data-mode]:not([data-mode=home]) #say h1{font-size:30px}#small{font-size:14px}#fate p{display:none}#fate .dots{grid-template-columns:repeat(30,5px)}#fate{max-width:29vw}#fate ul{font-size:12px;gap:2px 9px;margin-top:6px}#acts button{padding:8px 9px;font-size:13px}
+  #games{grid-template-columns:repeat(3,44px);top:140px}
+}
 @media (prefers-reduced-motion:reduce){.hung{animation:none}#hang{transition:none}}

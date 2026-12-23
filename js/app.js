@@ -58,7 +58,7 @@ function at(d, i, time = t) {                    // where member i was at a time
 const landed = (d, i) => d.ashore && d.ashore[i] >= 0 && d.ashore[i] <= t;
 const head = d => { let k = 0; return d.set.map(q => { const i = k; k += q.n; return i; }); };
 function clear() { if (drops.length) worker.postMessage({ stop: drops.map(d => d.id) }); drops = []; follow = null; reveal = null; race = null; fate.hidden = true; $('#note').hidden = true; $('#months').hidden = true; document.querySelectorAll('.letter').forEach(e => e.remove()); }
-function setMode(m) { mode = m; document.body.dataset.mode = m; $('#home').hidden = m === 'home'; $('#time').style.visibility = m === 'litter' ? 'hidden' : ''; if (window.Amogh) Amogh.tuck(innerWidth < 760 && m !== 'home'); }
+function setMode(m) { mode = m; document.body.dataset.mode = m; $('#home').hidden = m === 'home'; $('#time').style.visibility = m === 'litter' ? 'hidden' : ''; if (window.Amogh) Amogh.tuck(innerWidth <= 760 && m !== 'home'); }
 function home() { clear(); litter && (litter.on = false); mission = null; note = ''; globe.setZone(null); playing = false; t = T_MIN; setMode('home'); say('Drop a bottle.', 'Real currents take it from there.', [['Drop one for me', demo]]); goal = { lat: 8, lon: globe.lon, zoom: 1 }; spin = true; marks(); }
 
 function freeDrop(la, lo, kind) {
@@ -238,7 +238,7 @@ function tick(now) {
   if (follow && !hold) { const h = head(follow), a = at(follow, h[0]); if (h[1]) { const b = at(follow, h[1]), g = v3(...a).map((x, i) => x + v3(...b)[i]), l = Math.hypot(...g); if (l > .05) { goal.lat = Math.asin(g[2] / l) * 57.3; goal.lon = Math.atan2(g[1], g[0]) * 57.3; } if (!follow.zoomed) goal.zoom = Math.max(1, Math.min(2.6, 9000 / (km(...a, ...b) + 1500))); } else { goal.lat = a[0]; goal.lon = a[1]; if (!follow.zoomed && !follow.told && mode !== 'race') goal.zoom = mode === 'game' ? (mission.id === 'monsoon' ? 2 : 1.5) : 2.1; } }
   else if (spin && !calm && now - lastTouch > 1500 && !document.querySelector('.hung.out') && !hover) goal.lon += dt * 2.2;
   if (globe.landVao || 1) { const k = 1 - Math.exp(-dt * (hold ? 16 : 3.2)), dl = ((goal.lon - globe.lon + 540) % 360 + 360) % 360 - 180; globe.lat += (goal.lat - globe.lat) * k; globe.lon += dl * k; globe.lon = ((globe.lon + 540) % 360 + 360) % 360 - 180; globe.zoom += (goal.zoom - globe.zoom) * k; }
-  const wide = globe.w > 760; globe.shift[0] += ((wide ? globe.w * .05 : 0) - globe.shift[0]) * .1; globe.shift[1] += ((wide ? -20 : mode === 'home' ? -6 : 40) - globe.shift[1]) * .1;
+  const wide = !globe.tall; globe.shift[0] += ((wide ? globe.w * .05 : 0) - globe.shift[0]) * .1; globe.shift[1] += ((wide ? -20 : mode === 'home' ? -6 : globe.w > 760 ? 70 : 40) - globe.shift[1]) * .1;
   globe.day = t; fields(); globe.axes(); globe.flow += ((drops.length ? .55 : litter && litter.on ? .5 : 1) - globe.flow) * .05; globe.drift(Math.min(.26, calm ? sea * .4 : sea) / Math.sqrt(globe.zoom)); globe.draw(); paint();
   const x = (t - T_MIN) / (T_MAX - T_MIN) * 100, a0 = drops[0] ? (drops[0].t0 - T_MIN) / (T_MAX - T_MIN) * 100 : x; $('#knob').style.left = x + '%'; $('#date').style.left = Math.max(8, Math.min(92, x)) + '%'; const w = when(t); if ($('#date').textContent !== w) { $('#date').textContent = w; line.ariaValueNow = Math.round(t); line.ariaValueText = w; } $('#had').style.left = a0 + '%'; $('#had').style.width = Math.max(0, x - a0) + '%';
   const ic = playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z'; if ($('#playicon').getAttribute('d') !== ic) $('#playicon').setAttribute('d', ic);
