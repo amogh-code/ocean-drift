@@ -1,0 +1,28 @@
+{
+  "title": "Ocean Drift",
+  "words": "Bottle voyages",
+  "what": ["Drop a bottle anywhere in the sea and real currents carry it.", "It uses two years of daily currents and wind. Eight games teach how the sea moves: the Gulf Stream, the monsoon that turns the Arabian Sea round, chaos, and why rubbish gathers in five places."],
+  "pictures": [
+    { "src": "shots/voyage.jpg", "say": "Off Mumbai to Somalia, 129 days" },
+    { "src": "shots/patches.jpg", "say": "Garbage patches form by themselves" },
+    { "src": "shots/monsoon.jpg", "say": "India to Africa, if you pick the month" },
+    { "src": "shots/south.jpg", "say": "The only current that circles the planet" },
+    { "src": "shots/race.jpg", "say": "Race a real buoy" }
+  ],
+  "use": ["Click the sea.", "Watch the ink: it is 300 more bottles from the same spot.", "Play a game on the right.", "Put a note inside and send the link."],
+  "built": ["Two years of the world's currents fit in 28 MB.", "Each five-day map is squeezed with a wavelet, the way a photo is, and unpacked in the browser while you play. The bottle moves with the current plus 1.46% of the wind, a number fitted to real buoys that had lost their sea anchor.", "It was then checked on 411 other buoys. The typical miss was 73 km after 10 days and 218 km after 30.", "Every possible drop spot was tried for each game, so the game can show you afterwards where it would have worked."],
+  "stack": [
+    { "name": "WebGL 2", "why": "draws the globe and thousands of moving ink lines" },
+    { "name": "Web Workers", "why": "carry the bottles without slowing the picture" },
+    { "name": "CDF 9/7 wavelet", "why": "packs the currents small enough to stream" },
+    { "name": "Python and NumPy", "why": "turn the public ocean data into small files" }
+  ],
+  "research": [
+    { "text": "Daily surface currents for the whole planet.", "source": "Met Office Global Ocean model, CC BY-SA 4.0", "url": "https://registry.opendata.aws/met-office-global-ocean/" },
+    { "text": "Real buoy tracks, used to set the wind push and to check the result.", "source": "NOAA Global Drifter Program", "url": "https://registry.opendata.aws/noaa-oar-hourly-gdp/" },
+    { "text": "Buoys without a sea anchor slip at about 1.4 to 1.7% of the wind. Our own fit gave 1.46%.", "source": "Lumpkin and others, 2013", "url": "https://www.aoml.noaa.gov/phod/docs/jtech-d-12-00139.1.pdf" },
+    { "text": "Wind four times a day.", "source": "NOAA Global Forecast System", "url": "https://registry.opendata.aws/noaa-gfs-bdp-pds/" }
+  ],
+  "limits": ["A two-year voyage is a likely story, not a forecast.", "It does not see tides, harbours, surf, very small islands or sea ice.", "The buoy check covers December 2024 to June 2025.", "The duck's wind push is an estimate."],
+  "know": ["The sea has rivers, and they turn in great wheels.", "Off India, the current changes direction twice a year.", "Two bottles dropped side by side can land on different continents."]
+}

@@ -1,0 +1,97 @@
+@font-face{font-family:Zen Antique;src:url(fonts/ZenAntique-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zen Kaku;src:url(fonts/ZenKakuGothicNew-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Zen Kaku;src:url(fonts/ZenKakuGothicNew-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--paper:#ecede7;--ink:#12215c;--sumi:#0e0f11;--rose:#b80f46;--water:#d5e2de;--soft:#4b5563}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--paper);color:var(--sumi);font:500 17px/1.4 "Zen Kaku",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block}
+#over{touch-action:none;cursor:crosshair;outline:none}
+#over.grab{cursor:grabbing}
+main{position:fixed;inset:0;pointer-events:none}
+main button,main input,#line,#fate{pointer-events:auto}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+#over:focus-visible{outline:none;box-shadow:inset 0 0 0 4px var(--ink)}
+
+#say{position:absolute;left:clamp(18px,3.4vw,52px);top:clamp(16px,3.6vh,40px);width:min(26vw,400px)}
+h1{font:400 clamp(46px,7.2vw,116px)/.93 "Zen Antique",serif;letter-spacing:-.022em;text-wrap:balance}
+[data-mode=voyage] h1,[data-mode=game] h1,[data-mode=race] h1,[data-mode=litter] h1{font-size:clamp(40px,5vw,80px)}
+#small{margin-top:.8em;font-size:clamp(16px,1.35vw,20px);max-width:19em}
+#acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#acts button,#note button,#race2{background:var(--sumi);color:var(--paper);font-weight:700;padding:12px 20px;border-radius:3px;min-height:46px}
+#acts button.quiet{background:none;color:var(--sumi);box-shadow:inset 0 0 0 2px var(--sumi)}
+#acts button:hover,#race2:hover,#note button:hover{background:var(--ink);color:#fff}
+#note{display:flex;gap:8px;margin-top:12px}
+#note input{font:inherit;flex:1;min-width:0;border:2px solid var(--sumi);background:#fff;padding:9px 12px;border-radius:3px}
+.letter{font:400 26px/1.3 "Zen Antique",serif;background:#fff;padding:18px 20px;margin-top:16px;rotate:-1.5deg;display:block;max-width:20em;overflow-wrap:anywhere}
+
+#fate{margin-top:18px;max-width:300px}
+#fate .dots{display:grid;grid-template-columns:repeat(30,8px);gap:2px}
+#fate .dots i{width:8px;height:8px;border-radius:50%;background:#9db3b0}
+#fate ul{list-style:none;padding:0;margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+#fate li i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#fate p{font-size:15px;color:var(--soft);margin-bottom:7px}
+
+#months{display:grid;grid-template-columns:repeat(6,1fr);max-width:276px;margin-top:16px}
+#months button{height:46px;font-weight:700;border-bottom:3px solid #b9c4c1;position:relative}
+#months button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+#hang{position:absolute;right:clamp(150px,15vw,240px);top:0;display:flex;gap:26px;align-items:flex-start}
+.hung{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:sway 3.8s ease-in-out infinite alternate;touch-action:none;cursor:grab}
+.hung i{width:2px;height:clamp(40px,9vh,90px);background:var(--sumi)}
+.hung svg{width:44px;height:92px;margin-top:-3px}
+.hung[data-kind=duck]{animation-duration:3.1s;animation-delay:-1.4s}.hung[data-kind=duck] i{height:clamp(24px,5vh,50px)}.hung[data-kind=duck] svg{width:52px;height:50px}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+.hung.out svg{visibility:hidden}
+body:not([data-mode=home]) #hang{translate:0 -260px}#hang{transition:translate .6s cubic-bezier(.5,0,.2,1)}
+#carried{position:fixed;left:0;top:0;width:52px;height:96px;pointer-events:none;z-index:5;transform-origin:50% 10%}
+
+#games{position:absolute;right:clamp(10px,1.6vw,26px);top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:8px}
+#games button{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-weight:700;font-size:14px;line-height:1.1;text-align:right}
+#games span{max-width:7em}
+#games canvas{position:static;width:clamp(46px,8.2vh,66px);height:clamp(46px,8.2vh,66px);border-radius:50%;transition:scale .3s}
+#games button:hover canvas{scale:1.1}
+#games button.on canvas{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
+#games button.won span::after{content:"";display:inline-block;width:13px;height:7px;border:solid var(--ink);border-width:0 0 3px 3px;rotate:-45deg;margin:0 0 4px 7px}
+
+#time{position:absolute;left:50%;translate:-50% 0;bottom:20px;width:min(44vw,640px);display:flex;align-items:center;gap:16px}
+#play{width:46px;height:46px;flex:none;border-radius:50%;background:var(--sumi)}#play svg{width:20px;height:20px;fill:var(--paper);display:block;margin:auto}
+#line{position:relative;flex:1;height:46px;touch-action:none;cursor:ew-resize}
+#line::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:var(--sumi)}
+#ticks i{position:absolute;top:17px;width:2px;height:7px;background:var(--sumi);font:500 12px/1 "Zen Kaku",sans-serif}
+#ticks i[data-y]{top:12px;height:12px}#ticks i[data-y]::after{content:attr(data-y);position:absolute;top:18px;left:-2px;font-style:normal}
+#had{position:absolute;left:0;top:20px;height:6px;width:0;background:var(--rose);border-radius:3px}
+#knob{position:absolute;top:12px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--sumi);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--sumi)}
+#date{position:absolute;top:-14px;translate:-50% 0;white-space:nowrap;font-weight:700;font-size:15px;background:var(--paper);padding:0 6px;border-radius:3px}
+#time.wait #knob{animation:beat .7s infinite alternate}@keyframes beat{to{scale:.6}}
+
+#how,#home{position:absolute;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;min-height:40px;font-size:15px}
+#how{right:clamp(12px,1.8vw,28px);bottom:22px}
+#home{right:clamp(12px,1.8vw,28px);top:14px}
+
+#panel{position:fixed;inset:0;background:var(--paper);overflow:auto;z-index:6;padding:clamp(20px,5vw,70px)}
+#panel .col{max-width:860px;margin:0 auto;padding-bottom:110px}
+#panel h2{font:400 clamp(34px,5vw,64px)/1 "Zen Antique",serif;letter-spacing:-.02em;margin:1.3em 0 .4em}#panel h2:first-child{margin-top:0}
+#panel p{max-width:34em}#panel details{border-top:2px solid var(--sumi);margin-top:26px}#panel details+details{margin-top:0}#panel details:last-of-type{border-bottom:2px solid var(--sumi)}
+#panel summary{font-weight:700;padding:14px 0;cursor:pointer}#panel details p,#panel details ul{margin-bottom:14px}#panel a{color:var(--ink)}
+#shut{position:sticky;top:0;float:right;font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:40px;z-index:2}
+#miss svg{width:100%;height:auto;display:block;margin:20px 0 6px}#miss text{font:700 15px "Zen Kaku",sans-serif;fill:var(--sumi)}#miss .n{font:400 30px "Zen Antique",serif}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin:0 6px 0 0}.key .k1{background:var(--rose)}.key .k2{border:2px solid var(--sumi);margin-left:16px}
+#inked{margin:12px 0 20px}#made{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}#made svg{width:100%;max-width:160px}#made .w{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}#made .f{fill:var(--sumi)}#made figcaption{font-weight:700;font-size:15px}
+now-you-know{margin-top:20px;font-size:20px}
+
+@media (max-width:760px),(max-height:520px){
+  #say{width:auto;right:18px;top:14px}h1{font-size:clamp(44px,14vw,64px)}[data-mode=voyage] h1,[data-mode=game] h1,[data-mode=race] h1,[data-mode=litter] h1{font-size:clamp(32px,9.4vw,44px)}
+  [data-mode=home] h1{max-width:4.6em}#months{grid-template-columns:repeat(12,1fr);max-width:none}#fate{max-width:none}#small{font-size:16px;margin-top:.4em;max-width:17em}#acts{margin-top:12px}
+  #hang{right:16px;gap:16px}.hung i{height:52px}.hung[data-kind=duck] i{height:22px}.hung svg{width:36px;height:76px}.hung[data-kind=duck] svg{width:44px;height:42px}
+  #games{top:auto;translate:none;bottom:132px;left:0;right:0;flex-direction:row;overflow-x:auto;gap:4px;padding:6px 14px;scrollbar-width:none;pointer-events:auto}
+  #games button{flex-direction:column-reverse;font-size:12px;text-align:center;justify-content:flex-end;width:76px;flex:none;gap:6px}#games canvas{width:52px;height:52px}
+  body[data-mode=voyage] #games,body[data-mode=race] #games,body[data-mode=game] #games,body[data-mode=litter] #games{display:none}
+  #time{left:16px;right:16px;width:auto;translate:none;bottom:70px}
+  #how{bottom:14px}#home{top:auto;bottom:14px;right:16px}body:not([data-mode=home]) #how{display:none}
+  #fate{margin-top:10px}#fate .dots{grid-template-columns:repeat(50,5px);gap:1px}#fate .dots i{width:5px;height:5px}#fate p,#fate ul{font-size:14px}
+  #made{gap:10px}
+}
+@media (max-height:520px) and (min-width:761px){#say{width:36vw}#time{left:260px;right:150px;bottom:8px}#games{bottom:58px}}
+@media (prefers-reduced-motion:reduce){.hung{animation:none}#hang{transition:none}}

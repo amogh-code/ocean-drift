@@ -1,0 +1,12 @@
+// The games. `zone` is where you may drop, `won` decides from the finished journey.
+// r = { lat, lon, day (days since the drop), ashore, continent, lap (degrees travelled east), apart (km between the two things) }
+const PATCH = { lat: 33, lon: -146, km: 1300 };
+export const MISSIONS = [
+  { id: 'europe', say: 'Reach Europe.', from: 'Drop it on the American side.', zone: (la, lo, sea) => la > 18 && la < 56 && lo > -82 && lo < -42 && !/Hudson|James|Ungava|Pacific/.test(sea), view: [42, -40], start: 2.5, days: 725, won: r => r.ashore && r.continent === 'Europe', know: 'A river in the sea, the Gulf Stream, runs from Florida towards Europe. Miss it and you go round in circles.' },
+  { id: 'monsoon', say: 'India to Africa.', from: 'Pick the month, then the spot.', months: true, zone: (la, lo, sea) => la > 5 && la < 24 && lo > 66 && lo < 78 && /Arabian|Laccadive|Indian/.test(sea), view: [10, 62], start: 9.5, days: 300, won: r => r.ashore && r.continent === 'Africa', know: 'Twice a year the monsoon wind turns round, and the Arabian Sea turns with it. Traders timed their ships by it.' },
+  { id: 'lap', say: 'Go half way round the world.', from: 'One ocean has no walls.', zone: (la) => la < -20, view: [-50, 60], start: 2.5, days: 725, won: r => r.lap >= 180, know: 'Around Antarctica no land stands in the way. It is the only current that circles the planet.' },
+  { id: 'patch', say: 'Find the garbage patch.', from: 'End inside the ring after two years.', ring: PATCH, zone: (la, lo, sea) => /North Pacific|Philippine|Alaska|Bering|China|Japan/.test(sea) && la > 3, away: [PATCH, 2600], view: [28, -170], start: 2.5, days: 725, won: (r, km) => !r.ashore && r.day >= 724 && km(r.lat, r.lon, PATCH.lat, PATCH.lon) < PATCH.km, know: 'Winds push water into the middle of each great wheel. The water sinks. Floating plastic cannot.' },
+  { id: 'twins', say: 'Split the twins.', from: 'Two bottles, 10 km apart. Send them 3,000 km apart.', twins: true, zone: () => true, view: [0, -30], start: 2.5, days: 540, won: r => r.apart >= 3000, know: 'Tiny differences grow until they rule. That is chaos, and why nobody can say exactly where a bottle will go.' },
+  { id: 'duck', say: 'Lose the duck.', from: 'A bottle and a duck from one spot. Land them in different countries.', duck: true, zone: () => true, view: [5, 80], start: 2.5, days: 725, won: r => r.lands >= 2, know: 'A duck rides high, so the wind steers it. A bottle sits low and follows the water.' },
+];
+export const TWIN = 0.09;                       // degrees of latitude, 10 km

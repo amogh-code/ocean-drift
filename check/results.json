@@ -1,0 +1,62 @@
+[
+ {
+  "days": 5,
+  "drops": 1500,
+  "buoys": 411,
+  "miss": 45,
+  "best25": 27,
+  "worst25": 72,
+  "moved": 74,
+  "closer": 71,
+  "in50": 49,
+  "in90": 82
+ },
+ {
+  "days": 10,
+  "drops": 985,
+  "buoys": 410,
+  "miss": 73,
+  "best25": 42,
+  "worst25": 124,
+  "moved": 129,
+  "closer": 71,
+  "in50": 54,
+  "in90": 86
+ },
+ {
+  "days": 20,
+  "drops": 540,
+  "buoys": 367,
+  "miss": 128,
+  "best25": 79,
+  "worst25": 222,
+  "moved": 234,
+  "closer": 73,
+  "in50": 55,
+  "in90": 87
+ },
+ {
+  "days": 30,
+  "drops": 216,
+  "buoys": 77,
+  "miss": 218,
+  "best25": 125,
+  "worst25": 405,
+  "moved": 351,
+  "closer": 68,
+  "in50": 48,
+  "in90": 85
+ },
+ {
+  "days": 60,
+  "drops": 76,
+  "buoys": 43,
+  "miss": 377,
+  "best25": 235,
+  "worst25": 757,
+  "moved": 701,
+  "closer": 78,
+  "in50": 45,
+  "in90": 78
+ }
+]
